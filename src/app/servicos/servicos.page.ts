@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule, AlertController } from '@ionic/angular'; // Importado AlertController
+import { IonicModule, AlertController } from '@ionic/angular';
 import { RouterLink, Router } from '@angular/router';
-
+import { AgendamentoService } from '../services/agendamento.service';
 interface Service {
   name: string;
   price: number;
@@ -19,7 +19,7 @@ interface Service {
 })
 export class ServicosPage implements OnInit {
 
- clienteNome: string = "João";
+  clienteNome: string = "João";
 
   services: Service[] = [
     { name: 'Corte Máquina (Um Pente)', price: 25.00, selected: false },
@@ -39,26 +39,27 @@ export class ServicosPage implements OnInit {
 
   totalPrice: number = 0;
 
-  // Injetando Router e AlertController
   constructor(
     private router: Router,
-    private alertController: AlertController
+    private alertController: AlertController,
+    private agendamentoService: AgendamentoService // Injetado para permitir salvar os dados
   ) { }
 
   ngOnInit() {
     this.calculateTotal(); 
   }
 
-  // LÓGICA ATUALIZADA AQUI
+  // JUNÇÃO DAS LÓGICAS: Validação + Salvamento de Dados
   async avancarParaAgenda() {
-    // Verifica se algum serviço tem a propriedade 'selected' como true
-    const temServicoSelecionado = this.services.some(s => s.selected);
+  const selecionados = this.services.filter(s => s.selected);
 
-    if (temServicoSelecionado) {
-      // Se tiver serviço, avança
-      this.router.navigate(['/agenda']);
-    } else {
-      // Se não tiver, mostra o alerta
+  if (selecionados.length > 0) {
+    // CORREÇÃO: Adicionamos o terceiro argumento 'servico'
+    this.agendamentoService.setDadosAgendamento(selecionados, this.totalPrice, 'servico');
+    
+    this.router.navigate(['/agenda']);
+  } else {
+      // 3. Se não houver seleção, exibe o alerta
       const alert = await this.alertController.create({
         header: 'Atenção',
         message: `Sr. ${this.clienteNome}, por gentileza clique em um de nossos serviços para prosseguir.`,

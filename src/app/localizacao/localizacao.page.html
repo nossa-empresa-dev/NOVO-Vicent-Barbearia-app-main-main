@@ -6,55 +6,60 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" style="--background: #000;">
+  <div class="centralized-wrapper">
 
-  <div class="logo-header ion-text-center">
-    <img src="assets/logo.png" alt="Barbearia Vicente Logo" class="app-logo">
-    <h2 class="welcome-message">BARBEARIA VICENTE</h2>
-  </div>
+    <div class="logo-header ion-text-center">
+      <img src="assets/logo.png" alt="Barbearia Vicente Logo" class="app-logo">
+      <h2 class="welcome-message">BARBEARIA VICENTE</h2>
+    </div>
 
-  <div class="map-container">
-    <iframe 
-      src="https://maps.google.com/maps?q=Rua+Padre+Couto,+1+Loja+E+Campo+Grande,+Rio+de+Janeiro+RJ&t=&z=15&ie=UTF8&iwloc=&output=embed" 
-      width="100%" 
-      height="300" 
-      frameborder="0" 
-      style="border:0" 
-      allowfullscreen 
-      loading="lazy">
-    </iframe>
-  </div>
+    <div class="map-wrapper">
+      <iframe 
+        src="https://maps.google.com/maps?q=Rua+Padre+Couto,+1+Loja+E+Campo+Grande,+Rio+de+Janeiro+RJ&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+        width="100%" 
+        height="100%" 
+        frameborder="0" 
+        style="border:0" 
+        allowfullscreen 
+        loading="lazy">
+      </iframe>
+    </div>
 
-  <div class="address-details ion-padding-horizontal">
-    <p class="address-line">R. Padre Couto, 1 Loja E - Campo Grande, Rio de Janeiro - RJ, 23042, Brazil</p>
+    <div class="address-details ion-padding-horizontal">
+      <p class="address-line">R. Padre Couto, 1 Loja E - Campo Grande, Rio de Janeiro - RJ, 23042, Brazil</p>
 
-    <p class="ref-title">Ponto de referência:</p>
-    <p class="reference-point">Em frente ao condomínio Parque Brito I</p>
-    <p class="barber">Barbeiro: Leabdro Santos</p>
-    <p class="contact-number">Contato: (21) 98406-2631</p>
-  </div>
+      <p class="ref-title">Ponto de referência:</p>
+      <p class="reference-point">Em frente ao condomínio Parque Brito I</p>
+      
+      <div class="contact-section">
+        <p class="highlight-white">Barbearia Vicente</p>
+        <p class="highlight-white">Contato: (21) 98406-2631</p>
+      </div>
+    </div>
 
+  </div> 
 </ion-content>
 
 <ion-footer class="ion-no-border">
   <ion-toolbar class="footer-toolbar">
     <div class="footer-icons">
-      <a routerLink="/servicos" class="nav-item">
+      <a routerLink="/servicos" class="nav-item" routerLinkActive="active">
         <div class="icon-circle"><ion-icon name="cut-outline" class="menu-icon"></ion-icon></div>
         <span>Serviços</span>
       </a>
       
-      <a routerLink="/planos" class="nav-item">
+      <a routerLink="/planos" class="nav-item" routerLinkActive="active">
         <div class="icon-circle"><ion-icon name="medal-outline" class="menu-icon"></ion-icon></div>
         <span>Planos por Ass.</span>
       </a>
 
-      <a routerLink="/localizacao" class="nav-item active">
+      <a routerLink="/localizacao" class="nav-item" routerLinkActive="active">
         <div class="icon-circle"><ion-icon name="location-outline" class="menu-icon"></ion-icon></div>
         <span>Localização</span>
       </a>
 
-      <a routerLink="/agenda" class="nav-item">
+      <a routerLink="/agenda" class="nav-item" routerLinkActive="active">
         <div class="icon-circle"><ion-icon name="calendar-outline" class="menu-icon"></ion-icon></div>
         <span>Agenda</span>
       </a>

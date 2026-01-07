@@ -44,6 +44,8 @@ ion-content {
 
 .subtitle {
     color: var(--ion-color-light);
+    color: #fff; // Branco puro
+    opacity: 1.0; // Opacidade total
     font-size: 0.9rem;
     font-weight: 400;
     margin-top: 0;

@@ -1,0 +1,90 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar style="--background: #000;">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="color: #ffffff; font-weight: bold;">PAINEL ADMIN</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content style="--background: #000;">
+  <div class="admin-container ion-padding">
+    
+    <div class="header-logo">
+      <img src="assets/logo.png" alt="Logo Barbearia Vicente" />
+    </div>
+
+    <div class="metrics-grid">
+      <div class="white-card-mini">
+        <small>HOJE</small>
+        <h3>12</h3>
+      </div>
+      <div class="white-card-mini">
+        <small>FATURAMENTO</small>
+        <h3 style="color: #2dd36f;">R$ 450</h3>
+      </div>
+    </div>
+
+    <div class="white-card chart-container">
+      <h4>DESEMPENHO SEMANAL</h4>
+      <div class="chart-placeholder">
+        <div class="bar" style="height: 40%"><span>S</span></div>
+        <div class="bar" style="height: 60%"><span>T</span></div>
+        <div class="bar" style="height: 85%; background: #3880ff;"><span>Q</span></div>
+        <div class="bar" style="height: 50%"><span>Q</span></div>
+        <div class="bar" style="height: 75%"><span>S</span></div>
+        <div class="bar" style="height: 95%; background: #3880ff;"><span>S</span></div>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <div class="action-box">
+        <ion-icon name="cut-outline"></ion-icon>
+        <span>SERVIÇOS</span>
+      </div>
+      <div class="action-box">
+        <ion-icon name="people-outline"></ion-icon>
+        <span>CLIENTES</span>
+      </div>
+      <div class="action-box">
+        <ion-icon name="bar-chart-outline"></ion-icon>
+        <span>RELATÓRIOS</span>
+      </div>
+      <div class="action-box">
+        <ion-icon name="time-outline"></ion-icon>
+        <span>HORÁRIOS</span>
+      </div>
+    </div>
+
+    <div class="section-label">PRÓXIMOS ATENDIMENTOS</div>
+
+    <div class="white-card-list">
+      
+      <div class="client-item">
+        <div class="time-badge">14:00</div>
+        <div class="info">
+          <h3>Sr. João</h3>
+          <p>Corte Degradê + Barba</p>
+        </div>
+        <ion-badge color="warning">ESPERA</ion-badge>
+        <ion-button fill="clear" color="success">
+          <ion-icon name="play-circle-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+
+      <div class="client-item">
+        <div class="time-badge">15:30</div>
+        <div class="info">
+          <h3>Carlos Silva</h3>
+          <p>Barba Rústica</p>
+        </div>
+        <ion-badge color="success">CONFIRMADO</ion-badge>
+        <ion-button fill="clear" color="medium">
+          <ion-icon name="play-circle-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>

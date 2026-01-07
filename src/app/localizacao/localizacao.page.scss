@@ -1,12 +1,7 @@
-:root {
-  --ion-color-primary: #007bff;
-  --ion-color-dark: #000;
-  --ion-color-light: #fff;
-}
-
+/* --- Variáveis e Reset --- */
 ion-content {
   --background: #000; 
-  --padding-bottom: 70px; 
+  --padding-bottom: 80px; 
 }
 
 /* --- Cabeçalho e Títulos --- */
@@ -14,134 +9,123 @@ ion-content {
   padding-top: 20px;
   padding-bottom: 10px;
   text-align: center;
+
+  .app-logo {
+    max-width: 150px; 
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .welcome-message {
+    color: #ffffff; // Alterado para branco conforme solicitado
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
 }
 
-.app-logo {
-  max-width: 150px; 
-  height: auto;
-  margin-bottom: 10px;
+/* --- Mapa Ajustado --- */
+.map-container, .map-wrapper {
+  width: 85%;
+  height: 300px; // Altura reduzida para não esticar
+  margin: 20px auto;
+  border-radius: 15px;
+  overflow: hidden;
+  border: 1px solid #333;
 }
-
-.welcome-message {
-  color: #c9c9c9;
-  font-size: 1.5rem;
-  font-weight: 300;
-  margin-bottom: 20px;
-}
-
 
 /* --- Detalhes do Endereço --- */
 .address-details {
-    text-align: center;
-    color: var(--ion-color-light);
-    margin-top: 20px; // Espaço após o mapa
-}
+  text-align: center;
+  padding: 0 20px;
+  color: #fff;
 
-
-
-.address-line {
-    color: #fff; // Branco puro
-    opacity: 1.0; // Opacidade total
-    font-size: 1.1rem;
-    font-weight: 600;
+  .address-line {
+    font-size: 1rem;
+    font-weight: 400;
     line-height: 1.4;
+    margin-bottom: 15px;
+    color: #ccc;
+  }
+
+  .ref-title {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 5px;
+  }
+
+  .reference-point {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
     margin-bottom: 25px;
+  }
 }
 
-.ref-title {
-    color: #fff; // Branco puro
-    opacity: 1.0; // Opacidade total
-    font-size: 1.1rem;
-    font-weight: 300;
-    color: #c9c9c9;
-    margin-bottom: 8px;
-}
+/* --- Seção de Contato (Junção Corrigida) --- */
+.contact-section {
+  margin-top: 20px;
+  border-top: 1px solid #1a1a1a;
+  padding-top: 20px;
+  text-align: center;
 
-.reference-point {
-    color: #fff; // Branco puro
-    opacity: 1.0; // Opacidade total
-    font-size: 1.1rem;
+  .highlight-white {
+    color: #ffffff !important; // Cor branca garantida
+    font-size: 1.2rem !important;  // Fonte aumentada conforme solicitado
     font-weight: 700;
-    margin-bottom: 35px;
-}
-
-.contact-number {
-    color: #fff; // Branco puro
-    opacity: 1.0; // Opacidade total
-    font-size: 1.3rem;
-    font-weight: 500;
-    margin-bottom: 35px;
-}
-
-.barber {
-    color: #fff; // Branco puro
-    opacity: 1.0; // Opacidade total
-    font-size: 1.2rem;
-    font-weight: 500;
-    margin-bottom: 25px;
-}
-
-/* --- Mapa --- */
-.map-container {
-    // Garante que o container do mapa tenha a largura total
-    width: 100%;
-    
-    // Adicione um pequeno padding lateral ou top/bottom se necessário, 
-    // mas 100% de largura já preenche a tela
-    padding: 0 0 15px 0; 
+    margin: 8px 0;
+    display: block;
+  }
 }
 
 /* --- Barra de Navegação (Footer) --- */
-
 ion-footer {
   position: fixed;
   bottom: 0;
   width: 100%;
-  --background: transparent; 
 }
 
 .footer-toolbar {
   --background: #000;
-  padding: 0;
+  --border-style: none;
 }
 
 .footer-icons {
   display: flex;
   justify-content: space-around;
-  padding: 8px 0;
+  padding: 10px 0;
   background: #000; 
   border-top: 1px solid #1a1a1a;
-}
 
-.nav-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-  color: #fff;
-  font-size: 0.7rem;
-  opacity: 0.6;
-}
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #fff;
+    font-size: 0.7rem;
+    opacity: 0.6;
 
-.nav-item.active {
-  opacity: 1;
-  color: var(--ion-color-primary); 
-}
+    &.active {
+      opacity: 1;
+      color: #007bff; // Cor primária azul
+    }
 
-.icon-circle {
-  width: 40px; 
-  height: 40px;
-  border-radius: 50%;
-  background: var(--ion-color-light); 
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 2px;
-  box-shadow: none; 
-}
+    .icon-circle {
+      width: 42px; 
+      height: 42px;
+      border-radius: 50%;
+      background: #fff; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 4px;
 
-.menu-icon {
-  width: 25px;
-  height: 25px;
-  color: var(--ion-color-dark); 
+      .menu-icon {
+        font-size: 24px;
+        color: #000; 
+      }
+    }
+  }
 }

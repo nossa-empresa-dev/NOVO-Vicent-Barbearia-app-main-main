@@ -4,22 +4,24 @@ import { Injectable } from '@angular/core';
   providedIn: 'root'
 })
 export class AgendamentoService {
-  private servicosSelecionados: any[] = [];
+  private itensSelecionados: any[] = [];
   private valorTotal: number = 0;
+  private tipoSelecao: 'servico' | 'plano' | null = null;
 
   constructor() { }
 
-  // Salva os dados selecionados
-  setDadosAgendamento(servicos: any[], total: number) {
-    this.servicosSelecionados = servicos;
+  // Método universal para salvar tanto serviços quanto planos
+  setDadosAgendamento(itens: any[], total: number, tipo: 'servico' | 'plano') {
+    this.itensSelecionados = itens;
     this.valorTotal = total;
+    this.tipoSelecao = tipo;
   }
 
-  // Recupera os dados na página de Agenda
   getDados() {
     return {
-      servicos: this.servicosSelecionados,
-      total: this.valorTotal
+      itens: this.itensSelecionados,
+      total: this.valorTotal,
+      tipo: this.tipoSelecao
     };
   }
 }

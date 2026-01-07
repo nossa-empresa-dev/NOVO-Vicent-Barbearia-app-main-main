@@ -1,8 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule } from '@ionic/angular';
-import { RouterLink, Router } from '@angular/router'; // Adicionado Router aqui
+import { IonicModule, AlertController } from '@ionic/angular'; // Adicionado AlertController
+import { RouterLink, Router } from '@angular/router';
+import { AgendamentoService } from '../services/agendamento.service';
 
 interface Plan {
   name: string;
@@ -20,6 +21,9 @@ interface Plan {
 })
 export class PlanosPage implements OnInit {
 
+  clienteNome: string = "João";
+
+  // Sua lista real de planos
   plans: Plan[] = [
     { name: 'Plano 1 - Corte (Um pente)', description: 'Serviço uma vez por semana', price: 80.00, selected: false },
     { name: 'Plano 2 - Corte Máquina (Degradê)', description: 'Serviço uma vez por semana', price: 100.00, selected: false },
@@ -30,22 +34,47 @@ export class PlanosPage implements OnInit {
 
   totalPrice: number = 0;
 
-  // JUNÇÃO: Injetando o Router no construtor para permitir a navegação
-  constructor(private router: Router) { }
+  constructor(
+    private router: Router,
+    private alertController: AlertController,
+    private agendamentoService: AgendamentoService
+  ) { }
 
   ngOnInit() {
-    // Aqui você pode adicionar lógica para carregar o plano ativo do usuário, se houver
+    // Inicialização se necessário
   }
 
-  // JUNÇÃO: Função que o botão do HTML chama para ir à agenda
-  avancarParaAgenda() {
-    this.router.navigate(['/agenda']);
+  // JUNÇÃO: Lógica de Validação + Salvamento para Planos
+  async avancarParaAgenda() {
+    // Filtramos para ver se há algum plano marcado
+    const selecionado = this.plans.filter(p => p.selected);
+
+    if (selecionado.length > 0) {
+      // 1. Salva o plano e o valor no serviço (definindo como tipo 'plano')
+      this.agendamentoService.setDadosAgendamento(selecionado, this.totalPrice, 'plano');
+      
+      // 2. Navega para a página de agenda
+      this.router.navigate(['/agenda']);
+    } else {
+      // 3. Alerta caso o cliente não tenha escolhido nada
+      const alert = await this.alertController.create({
+        header: 'Atenção',
+        message: `Sr. ${this.clienteNome}, por gentileza selecione um de nossos planos para prosseguir com o agendamento.`,
+        buttons: ['OK']
+      });
+
+      await alert.present();
+    }
   }
 
   togglePlanSelection(index: number) {
-    // Lógica para permitir apenas um plano selecionado por vez (exclusividade)
+    // Mantém sua lógica original de exclusividade (seleciona apenas um por vez)
     this.plans.forEach((plan, i) => {
-      plan.selected = (i === index) ? !plan.selected : false;
+      if (i === index) {
+        plan.selected = !plan.selected;
+      } else {
+        plan.selected = false;
+      }
     });
     this.calculateTotal();
   }

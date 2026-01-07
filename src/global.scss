@@ -1,14 +1,3 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
 
@@ -18,7 +7,7 @@
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Optional CSS utils */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
@@ -27,38 +16,94 @@
 
 @import "variables.scss";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+/* Dark Mode Setup */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
+/* --- Estilos Globais de Layout --- */
 .content {
   background-color: var(--primary-bg);
   background-size: cover;
   height: 100vh;
 }
+
+/* Forçar visibilidade do botão de voltar em todas as páginas */
 ion-back-button {
   --color: #ffffff !important; 
   --icon-color: #ffffff !important;
   color: #ffffff !important;
   opacity: 1 !important;
 }
+
 ion-back-button::part(icon) {
   color: #ffffff !important;
 }
-.footer-img {
-  width: 25px;   /* Largura do seu ícone PNG */
-  height: 25px;  /* Altura do seu ícone PNG */
-  object-fit: contain;
+
+/* --- CORREÇÃO DOS ÍCONES DO FOOTER (JUNÇÃO) --- */
+
+.footer-icons {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  background: #000000 !important; // Fundo da barra sempre preto
+  border-top: 1px solid #1a1a1a;
+  width: 100%;
 }
+
 .icon-circle {
+  width: 42px; 
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff !important; // Círculo sempre branco
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-bottom: 2px;
+  transition: all 0.2s ease-in-out;
+
+  ion-icon {
+    color: #000000 !important; // Ícone sempre preto para contraste
+    font-size: 22px;
+    display: block;
+  }
+}
+
+.nav-item {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0.6; // Opacidade menor para itens inativos
+  transition: 0.3s;
+
+  span {
+    color: #ffffff;
+    font-size: 0.7rem;
+    margin-top: 2px;
+  }
+
+  /* Estado Ativo: Quando o link corresponde à página atual */
+  &.active {
+    opacity: 1;
+    
+    .icon-circle {
+      background: #007bff !important; // Círculo azul no item ativo
+      transform: translateY(-3px);    // Pequeno destaque para cima
+      
+      ion-icon {
+        color: #ffffff !important;    // Ícone branco no fundo azul
+      }
+    }
+    
+    span {
+      color: #007bff;
+      font-weight: bold;
+    }
+  }
+}
+
+/* Suporte para ícones em formato PNG se necessário */
+.footer-img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
 }
