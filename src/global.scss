@@ -1,7 +1,5 @@
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
-
-/* Basic CSS for apps built with Ionic */
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
@@ -15,8 +13,6 @@
 @import "@ionic/angular/css/flex-utils.css";
 
 @import "variables.scss";
-
-/* Dark Mode Setup */
 @import '@ionic/angular/css/palettes/dark.system.css';
 
 /* --- Estilos Globais de Layout --- */
@@ -26,45 +22,20 @@
   height: 100vh;
 }
 
-/* Forçar visibilidade do botão de voltar em todas as páginas */
+/* Forçar visibilidade do botão de voltar */
 ion-back-button {
   --color: #ffffff !important; 
-  --icon-color: #ffffff !important;
-  color: #ffffff !important;
   opacity: 1 !important;
 }
 
-ion-back-button::part(icon) {
-  color: #ffffff !important;
-}
-
-/* --- CORREÇÃO DOS ÍCONES DO FOOTER (JUNÇÃO) --- */
-
+/* --- FOOTER E MENU DE NAVEGAÇÃO --- */
 .footer-icons {
   display: flex;
   justify-content: space-around;
-  padding: 8px 0;
-  background: #000000 !important; // Fundo da barra sempre preto
+  padding: 12px 0;
+  background: #000000 !important;
   border-top: 1px solid #1a1a1a;
   width: 100%;
-}
-
-.icon-circle {
-  width: 42px; 
-  height: 42px;
-  border-radius: 50%;
-  background: #ffffff !important; // Círculo sempre branco
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 2px;
-  transition: all 0.2s ease-in-out;
-
-  ion-icon {
-    color: #000000 !important; // Ícone sempre preto para contraste
-    font-size: 22px;
-    display: block;
-  }
 }
 
 .nav-item {
@@ -72,38 +43,68 @@ ion-back-button::part(icon) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  opacity: 0.6; // Opacidade menor para itens inativos
   transition: 0.3s;
+  opacity: 1 !important; // Corrigido: Brancura total sem transparência
 
   span {
-    color: #ffffff;
-    font-size: 0.7rem;
-    margin-top: 2px;
+    color: #ffffff !important;
+    font-size: 0.8rem;
+    margin-top: 8px;
+    font-weight: 600; // Corrigido: Texto mais espesso e visível
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
   }
 
-  /* Estado Ativo: Quando o link corresponde à página atual */
+  /* Estado Ativo */
   &.active {
-    opacity: 1;
-    
     .icon-circle {
-      background: #007bff !important; // Círculo azul no item ativo
-      transform: translateY(-3px);    // Pequeno destaque para cima
-      
-      ion-icon {
-        color: #ffffff !important;    // Ícone branco no fundo azul
-      }
+      background: #3880ff !important; 
+      transform: translateY(-5px);
+      filter: brightness(1.2);
+      box-shadow: 0 4px 15px rgba(56, 128, 255, 0.4);
     }
-    
     span {
-      color: #007bff;
+      color: #3880ff !important;
       font-weight: bold;
     }
   }
 }
 
-/* Suporte para ícones em formato PNG se necessário */
-.footer-img {
-  width: 25px;
-  height: 25px;
-  object-fit: contain;
+.icon-circle {
+  background: #ffffff !important; 
+  border-radius: 50%;
+  width: 65px; 
+  height: 65px; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+  
+  /* Corrigido: Intensidade do branco e brilho suave */
+  filter: brightness(1.2); 
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3); 
+
+  ion-icon {
+    color: #000000 !important; 
+    font-size: 30px;
+  }
+
+  img {
+    width: 45px; 
+    height: 45px; 
+    object-fit: contain;
+    filter: contrast(1.1); // Melhora a definição da imagem interna
+  }
+}
+
+/* --- AJUSTES DE LOGO E TEXTO --- */
+.app-logo {
+  max-width: 120px;
+  margin-bottom: 10px;
+}
+
+.welcome-message {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 300;
+  margin-top: 0;
 }

@@ -1,0 +1,29 @@
+<ion-content style="--background: #000;">
+  
+  <div class="header-logo">
+    <img src="assets/logo.png" class="logo-central">
+  </div>
+
+  <div class="selection-container">
+    <h2 class="title">Escolha seu Barbeiro</h2>
+
+    <div *ngFor="let b of barbeiros" 
+         class="barber-card" 
+         [class.selected]="barbeiroEscolhido === b.nome"
+         (click)="selecionar(b.nome)">
+      
+      <div class="barber-info">
+        <h3>{{ b.nome }}</h3>
+        <p>{{ b.idade }} anos • {{ b.especialidade }}</p>
+      </div>
+
+      <ion-checkbox [checked]="barbeiroEscolhido === b.nome"></ion-checkbox>
+    </div>
+
+    <ion-button expand="block" 
+                color="light" 
+                [disabled]="!barbeiroEscolhido" 
+                (click)="avancarParaAgendamento()">
+      Avançar para Agendamento
+    </ion-button>
+  </div> </ion-content>

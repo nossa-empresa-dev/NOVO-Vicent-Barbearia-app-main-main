@@ -1,7 +1,7 @@
 <ion-header class="ion-no-border">
   <ion-toolbar style="--background: #000;">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/servicos" text="" color="light"></ion-back-button>
+      <ion-back-button defaultHref="/selecionar-barbeiro" text="" color="light"></ion-back-button>
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
@@ -18,9 +18,15 @@
       <h1 class="main-title">Agenda</h1>
     </div>
 
+    <div style="text-align: center; color: #fff; margin: 10px 0 20px;">
+      <p style="font-size: 1.1rem;">Barbeiro Selecionado: 
+        <strong style="color: #ffd700;">{{ barbeiroSelecionado }}</strong>
+      </p>
+    </div>
+
     <div class="summary-container ion-padding-horizontal">
-      <h2>Itens Selecionados:</h2>
-      <ion-list>
+      <h2 style="color: #fff; margin-bottom: 10px;">Itens Selecionados:</h2>
+      <ion-list style="border-radius: 10px; overflow: hidden;">
         <ion-item *ngFor="let item of servicosEscolhidos" lines="full" style="--background: #1a1a1a; --color: #fff;">
           <ion-label>
             <h3 style="color: #fff;">{{ item.name }}</h3>
@@ -65,7 +71,7 @@
       </ion-item>
     </div>
 
-    <div class="ion-padding-horizontal" style="width: 100%; display: flex; justify-content: center;">
+    <div class="ion-padding-horizontal" style="width: 100%; display: flex; justify-content: center; margin-bottom: 50px;">
       <ion-button 
         expand="block" 
         class="agendar-button"
@@ -76,30 +82,38 @@
     </div>
 
   </div> 
-  </ion-content>
+</ion-content>
 
 <ion-footer class="ion-no-border">
   <ion-toolbar class="footer-toolbar">
     <div class="footer-icons">
-  <a routerLink="/servicos" class="nav-item" routerLinkActive="active">
-    <div class="icon-circle"><ion-icon name="cut-outline" class="menu-icon"></ion-icon></div>
-    <span>Serviços</span>
-  </a>
-  
-  <a routerLink="/planos" class="nav-item" routerLinkActive="active">
-    <div class="icon-circle"><ion-icon name="medal-outline" class="menu-icon"></ion-icon></div>
-    <span>Planos por Ass.</span>
-  </a>
+      <a routerLink="/servicos" class="nav-item" routerLinkActive="active">
+        <div class="icon-circle">
+          <img src="assets/icon/icone-servicos.png" alt="Serviços">
+        </div>
+        <span>Serviços</span>
+      </a>
+      
+      <a routerLink="/planos" class="nav-item" routerLinkActive="active">
+        <div class="icon-circle">
+          <img src="assets/icon/icone-planos.png" alt="Planos">
+        </div>
+        <span>Planos por Ass.</span>
+      </a>
 
-  <a routerLink="/localizacao" class="nav-item" routerLinkActive="active">
-    <div class="icon-circle"><ion-icon name="location-outline" class="menu-icon"></ion-icon></div>
-    <span>Localização</span>
-  </a>
+      <a routerLink="/localizacao" class="nav-item" routerLinkActive="active">
+        <div class="icon-circle">
+          <img src="assets/icon/icone-localizacao.png" alt="Localização">
+        </div>
+        <span>Localização</span>
+      </a>
 
-  <a routerLink="/agenda" class="nav-item" routerLinkActive="active">
-    <div class="icon-circle"><ion-icon name="calendar-outline" class="menu-icon"></ion-icon></div>
-    <span>Agenda</span>
-  </a>
-</div>
+      <a routerLink="/agenda" class="nav-item" routerLinkActive="active">
+        <div class="icon-circle">
+          <img src="assets/icon/icone-agenda.png" alt="Agenda">
+        </div>
+        <span>Agenda</span>
+      </a>
+    </div>
   </ion-toolbar>
 </ion-footer>

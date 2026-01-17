@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { IonicModule, AlertController } from '@ionic/angular';
 import { RouterLink, Router } from '@angular/router';
 import { AgendamentoService } from '../services/agendamento.service';
+
 interface Service {
   name: string;
   price: number;
@@ -42,27 +43,26 @@ export class ServicosPage implements OnInit {
   constructor(
     private router: Router,
     private alertController: AlertController,
-    private agendamentoService: AgendamentoService // Injetado para permitir salvar os dados
+    private agendamentoService: AgendamentoService
   ) { }
 
   ngOnInit() {
     this.calculateTotal(); 
   }
 
-  // JUNÇÃO DAS LÓGICAS: Validação + Salvamento de Dados
-  async avancarParaAgenda() {
-  const selecionados = this.services.filter(s => s.selected);
+  // Nome da função atualizado para bater com o (click) do HTML
+  async avancarParaBarbeiro() {
+    const selecionados = this.services.filter(s => s.selected);
 
-  if (selecionados.length > 0) {
-    // CORREÇÃO: Adicionamos o terceiro argumento 'servico'
-    this.agendamentoService.setDadosAgendamento(selecionados, this.totalPrice, 'servico');
-    
-    this.router.navigate(['/agenda']);
-  } else {
-      // 3. Se não houver seleção, exibe o alerta
+    if (selecionados.length > 0) {
+      // Salva no serviço para usar na tela de agenda depois
+      this.agendamentoService.setDadosAgendamento(selecionados, this.totalPrice, 'servico');
+      this.router.navigate(['/selecionar-barbeiro']);
+    } else {
       const alert = await this.alertController.create({
         header: 'Atenção',
-        message: `Sr. ${this.clienteNome}, por gentileza clique em um de nossos serviços para prosseguir.`,
+        subHeader: `Sr. ${this.clienteNome}`,
+        message: 'Por gentileza, selecione ao menos um serviço para prosseguir.',
         buttons: ['OK']
       });
 

@@ -1,0 +1,59 @@
+.header-logo {
+  text-align: center;
+  padding: 30px 0;
+
+  .logo-central { 
+    width: 140px; // Tamanho atualizado para melhor visibilidade
+    height: auto; 
+    filter: none; // Removido o invert(1) para o logo aparecer original
+  }
+}
+
+.selection-container {
+  padding: 20px;
+  .title { 
+    color: #fff; 
+    text-align: center; 
+    margin-bottom: 30px; 
+  }
+}
+
+.barber-card {
+  background: #fff; // Fundo branco para contraste no fundo preto
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.3s;
+
+  &.selected { 
+    border: 3px solid #ffd700; // Destaque dourado ao selecionar
+  }
+
+  h3 { 
+    margin: 0; 
+    color: #000; 
+    font-weight: bold; 
+  }
+  
+  p { 
+    margin: 5px 0 0; 
+    color: #666; 
+    font-size: 0.9rem; 
+  }
+}
+
+ion-button {
+  margin-top: 30px;
+  --border-radius: 10px;
+  font-weight: bold;
+  --color: #fff; // Garante que o texto do botão seja legível
+}
+
+// Estilo para o checkbox não sumir no fundo branco
+ion-checkbox {
+  --checkbox-background-checked: #000;
+  --checkmark-color: #fff;
+}

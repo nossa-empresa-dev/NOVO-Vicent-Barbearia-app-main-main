@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule, CurrencyPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonicModule, AlertController } from '@ionic/angular'; // Adicionado AlertController
+import { IonicModule, AlertController } from '@ionic/angular'; 
 import { RouterLink, Router } from '@angular/router';
 import { AgendamentoService } from '../services/agendamento.service';
 
@@ -17,13 +17,12 @@ interface Plan {
   templateUrl: './planos.page.html',
   styleUrls: ['./planos.page.scss'],
   standalone: true,
-  imports: [IonicModule, CommonModule, FormsModule, RouterLink, CurrencyPipe] 
+  imports: [IonicModule, CommonModule, FormsModule, RouterLink, CurrencyPipe]  
 })
 export class PlanosPage implements OnInit {
 
   clienteNome: string = "João";
 
-  // Sua lista real de planos
   plans: Plan[] = [
     { name: 'Plano 1 - Corte (Um pente)', description: 'Serviço uma vez por semana', price: 80.00, selected: false },
     { name: 'Plano 2 - Corte Máquina (Degradê)', description: 'Serviço uma vez por semana', price: 100.00, selected: false },
@@ -41,22 +40,20 @@ export class PlanosPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    // Inicialização se necessário
+    this.calculateTotal();
   }
 
-  // JUNÇÃO: Lógica de Validação + Salvamento para Planos
   async avancarParaAgenda() {
-    // Filtramos para ver se há algum plano marcado
     const selecionado = this.plans.filter(p => p.selected);
 
     if (selecionado.length > 0) {
-      // 1. Salva o plano e o valor no serviço (definindo como tipo 'plano')
+      // Salva o plano selecionado no serviço
       this.agendamentoService.setDadosAgendamento(selecionado, this.totalPrice, 'plano');
       
-      // 2. Navega para a página de agenda
-      this.router.navigate(['/agenda']);
+      // Redireciona para a escolha do barbeiro (Fluxo correto)
+      this.router.navigate(['/selecionar-barbeiro']);
+      
     } else {
-      // 3. Alerta caso o cliente não tenha escolhido nada
       const alert = await this.alertController.create({
         header: 'Atenção',
         message: `Sr. ${this.clienteNome}, por gentileza selecione um de nossos planos para prosseguir com o agendamento.`,
@@ -68,7 +65,7 @@ export class PlanosPage implements OnInit {
   }
 
   togglePlanSelection(index: number) {
-    // Mantém sua lógica original de exclusividade (seleciona apenas um por vez)
+    // Permite selecionar apenas um plano por vez
     this.plans.forEach((plan, i) => {
       if (i === index) {
         plan.selected = !plan.selected;
